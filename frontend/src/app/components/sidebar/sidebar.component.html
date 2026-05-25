@@ -1,0 +1,57 @@
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <h2 class="sidebar-title">Personal Money Manager</h2>
+    </div>
+
+    <div class="sidebar-list">
+        <div class="ledger-item" routerLink="/dashboard" routerLinkActive="active">
+            <div class="ledger-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20"
+                    fill="currentColor">
+                    <path
+                        d="M120-120v-720h720v720H120Zm80-80h560v-560H200v560Zm80-80h80v-280h-80v280Zm160 0h80v-400h-80v400Zm160 0h80v-200h-80v200ZM200-200v-560 560Z" />
+                </svg>
+            </div>
+            <div class="ledger-info">
+                <span class="ledger-name">Dashboard</span>
+                <span class="ledger-date">Overview</span>
+            </div>
+        </div>
+
+        <div class="ledger-item" routerLink="/debts" routerLinkActive="active">
+            <div class="ledger-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="currentColor">
+                    <path d="M240-120q-50 0-85-35t-35-85v-480q0-50 35-85t85-35h480q50 0 85 35t35 85v480q0 50-35 85t-85 35H240Zm0-80h480q17 0 28.5-11.5T760-240v-480q0-17-11.5-28.5T720-760H240q-17 0-28.5 11.5T200-720v480q0 17 11.5 28.5T240-200Zm80-120h320v-80H320v80Zm0-160h320v-80H320v80Zm0-160h200v-80H320v80Zm-120 400v-480 480Z"/>
+                </svg>
+            </div>
+            <div class="ledger-info">
+                <span class="ledger-name">Debts</span>
+                <span class="ledger-date">Borrowed / Lent</span>
+            </div>
+        </div>
+
+        <div class="ledger-item" routerLink="/reports" routerLinkActive="active">
+            <div class="ledger-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="currentColor">
+                    <path d="M280-280h80v-280h-80v280Zm160 0h80v-400h-80v400Zm160 0h80v-200h-80v200ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Zm0-560v560-560Z"/>
+                </svg>
+            </div>
+            <div class="ledger-info">
+                <span class="ledger-name">Reports</span>
+                <span class="ledger-date">Visual Analytics</span>
+            </div>
+        </div>
+        <div *ngIf="isAdmin" class="sidebar-divider">Admin</div>
+        <div *ngIf="isAdmin" class="ledger-item admin-item" routerLink="/admin/users">
+            <div class="ledger-icon admin-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20" fill="currentColor">
+                    <path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Zm80-80h480v-32q0-11-5.5-20T700-306q-54-27-109-40.5T480-360q-56 0-111 13.5T260-306q-9 5-14.5 14t-5.5 20v32Zm240-320q33 0 56.5-23.5T600-640q0-33-23.5-56.5T480-720q-33 0-56.5 23.5T400-640q0 33 23.5 56.5T480-560Zm0-80Zm0 400Z"/>
+                </svg>
+            </div>
+            <div class="ledger-info">
+                <span class="ledger-name">Manage Users</span>
+            </div>
+        </div>
+    </div>
+</aside>
+

@@ -1,0 +1,47 @@
+<div class="register-container">
+    <div class="register-card">
+        <h2>Create Account</h2>
+        <p>Join us to track your expenses</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" formControlName="fullName" placeholder="John Doe"
+                    [class.invalid]="registerForm.get('fullName')?.invalid && registerForm.get('fullName')?.touched">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" formControlName="email" placeholder="name@example.com"
+                    [class.invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" formControlName="password" placeholder="••••••••"
+                    [class.invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword" formControlName="confirmPassword" placeholder="••••••••"
+                    [class.invalid]="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+                <small *ngIf="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched"
+                    class="text-danger">Passwords do not match</small>
+            </div>
+
+            <div *ngIf="error" class="error-message">
+                {{ error }}
+            </div>
+
+            <button type="submit" [disabled]="registerForm.invalid || loading" class="btn-primary">
+                <span *ngIf="!loading">Register</span>
+                <span *ngIf="loading">Creating account...</span>
+            </button>
+
+            <div class="footer">
+                Already have an account? <a routerLink="/login">Sign In</a>
+            </div>
+        </form>
+    </div>
+</div>

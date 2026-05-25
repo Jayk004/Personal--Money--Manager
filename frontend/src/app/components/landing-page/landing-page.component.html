@@ -1,0 +1,93 @@
+<div class="landing-container">
+    <nav class="navbar">
+        <div class="nav-brand">Personal Money Manager</div>
+        <button class="mobile-toggle" (click)="isMobileMenuOpen = !isMobileMenuOpen" [class.open]="isMobileMenuOpen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <div class="mobile-overlay" *ngIf="isMobileMenuOpen" (click)="isMobileMenuOpen = false"></div>
+        <ul class="nav-links" [class.open]="isMobileMenuOpen">
+            <li *ngIf="!isLoggedIn"><a routerLink="/login" class="nav-link" (click)="isMobileMenuOpen = false">Login</a></li>
+            <li *ngIf="!isLoggedIn"><a routerLink="/register" class="nav-link" (click)="isMobileMenuOpen = false">Register</a></li>
+            <li *ngIf="!isLoggedIn"><a routerLink="/login" [queryParams]="{role: 'ADMIN'}" class="nav-link special" (click)="isMobileMenuOpen = false">Admin Login</a></li>
+            
+            <li *ngIf="isLoggedIn"><a routerLink="/dashboard" class="nav-link" (click)="isMobileMenuOpen = false">Dashboard</a></li>
+            <li *ngIf="isLoggedIn && userRole === 'ADMIN'"><a routerLink="/admin/users" class="nav-link" (click)="isMobileMenuOpen = false">Manage Users</a></li>
+            <li *ngIf="isLoggedIn"><a (click)="logout(); isMobileMenuOpen = false" class="nav-link logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Manage Your Money with <span class="highlight">Intelligence</span></h1>
+            <p>Track your expenses, set budgets, and achieve your financial goals with our simple but powerful manager.</p>
+            <div class="hero-btns">
+                <button *ngIf="!isLoggedIn" routerLink="/register" class="btn btn-primary">Get Started Free</button>
+                <button *ngIf="isLoggedIn" routerLink="/dashboard" class="btn btn-primary">Go to Dashboard</button>
+                <button (click)="scrollToFeatures()" class="btn btn-secondary">Learn More</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="image-wrapper">
+                <img src="assets/hero-dashboard.svg" alt="Financial Management Dashboard" class="main-hero-img">
+                <div class="image-overlay"></div>
+            </div>
+        </div>
+    </header>
+
+    <section id="features" class="features">
+        <div class="section-title">
+            <h2>Why Choose <span class="highlight">Personal Money Manager?</span></h2>
+            <p>Everything you need to master your finances in one place.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature">
+                <div class="feature-icon">Insights</div>
+                <h3>Expense Tracking</h3>
+                <p>Categorize your spending and see exactly where your money goes with clear breakdowns and real-time updates.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">Ledger</div>
+                <h3>Multiple Ledgers</h3>
+                <p>Keep your business and personal finances separate with our powerful multi-ledger system tailored for your needs.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">Shield</div>
+                <h3>Secure & Private</h3>
+                <p>Your data is encrypted and stored securely. We prioritize your privacy.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It <span class="highlight">Works</span></h2>
+                <p>Get started in three simple steps</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Create Account</h4>
+                    <p>Sign up in seconds and set up your profile to start your financial journey.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Add Transactions</h4>
+                    <p>Log your daily expenses and income. Choose categories to keep everything organized.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Analyze & Grow</h4>
+                    <p>Use our detailed reports to identify saving opportunities and reach your goals faster.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2026 Personal Money Manager. Built for your financial freedom.</p>
+    </footer>
+</div>
+
